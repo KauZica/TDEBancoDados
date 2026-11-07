@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SQLApp.View.ClientesPage"
+             Title="Clientes"
+             BackgroundColor="#F1F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="15">
+
+            <Border BackgroundColor="#2563EB"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Cadastro de Clientes"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+
+                    <Label Text="Gerencie os clientes cadastrados"
+                           FontSize="13"
+                           TextColor="#DBEAFE"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Dados do Cliente"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"/>
+
+                    <Label Text="ID do Cliente"
+                           TextColor="#475569"/>
+
+                    <Entry x:Name="txID"
+                           Placeholder="Digite o ID"
+                           Keyboard="Numeric"
+                           BackgroundColor="#F8FAFC"
+                           TextColor="#1E293B"/>
+
+                    <HorizontalStackLayout Spacing="10">
+
+                        <Button Text="Consultar"
+                                BackgroundColor="#2563EB"
+                                TextColor="White"
+                                CornerRadius="10"
+                                Clicked="btConsultar_Clicked"/>
+
+                        <Button Text="Limpar"
+                                BackgroundColor="#64748B"
+                                TextColor="White"
+                                CornerRadius="10"
+                                Clicked="btLimpar_Clicked"/>
+
+                    </HorizontalStackLayout>
+
+                    <Label Text="Nome do Cliente"
+                           TextColor="#475569"/>
+
+                    <Entry x:Name="txNome"
+                           Placeholder="Digite o nome completo"
+                           BackgroundColor="#F8FAFC"
+                           TextColor="#1E293B"/>
+
+                    <Label Text="RG do Cliente"
+                           TextColor="#475569"/>
+
+                    <Entry x:Name="txRG"
+                           Placeholder="Digite o RG"
+                           BackgroundColor="#F8FAFC"
+                           TextColor="#1E293B"/>
+
+                    <Label Text="Telefone"
+                           TextColor="#475569"/>
+
+                    <Entry x:Name="txTelefone"
+                           Placeholder="Digite o telefone"
+                           Keyboard="Telephone"
+                           BackgroundColor="#F8FAFC"
+                           TextColor="#1E293B"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Ações do Cliente"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"/>
+
+                    <Button Text="Incluir Cliente"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btIncluir_Clicked"/>
+
+                    <Button Text="Alterar Cliente"
+                            BackgroundColor="#0D9488"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btAlterar_Clicked"/>
+
+                    <Button Text="Excluir Cliente"
+                            BackgroundColor="#DC2626"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btExcluir_Clicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Clientes Cadastrados"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"/>
+
+                    <Picker x:Name="pkOrdem"
+                            Title="Ordenar por"
+                            BackgroundColor="#F8FAFC"
+                            TextColor="#1E293B"
+                            TitleColor="#64748B"
+                            SelectedIndexChanged="pkOrdem_SelectedIndexChanged">
+
+                        <Picker.Items>
+                            <x:String>A - Z</x:String>
+                            <x:String>Z - A</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                    <SearchBar x:Name="sbBuscaCliente"
+                               Placeholder="Buscar cliente pelo nome..."
+                               BackgroundColor="#F8FAFC"
+                               TextColor="#1E293B"
+                               PlaceholderColor="#64748B"
+                               TextChanged="sbBuscaCliente_TextChanged"/>
+
+                    <RefreshView x:Name="rvListaClientes"
+                                 Refreshing="rvListaClientes_Refreshing">
+
+                        <CollectionView x:Name="lvListaClientes"
+                                        SelectionMode="Single"
+                                        SelectionChanged="lvListaClientes_SelectionChanged"
+                                        HeightRequest="350"
+                                        EmptyView="Nenhum cliente encontrado.">
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+
+                                    <Border BackgroundColor="#F8FAFC"
+                                            Stroke="#E2E8F0"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="12"
+                                            Margin="0,4">
+
+                                        <VerticalStackLayout Spacing="5">
+
+                                            <Label Text="{Binding Nome}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#1E293B"/>
+
+                                            <Label Text="{Binding Id, StringFormat='ID: {0}'}"
+                                                   FontSize="12"
+                                                   TextColor="#64748B"/>
+
+                                            <Label Text="{Binding RG, StringFormat='RG: {0}'}"
+                                                   FontSize="13"
+                                                   TextColor="#475569"/>
+
+                                            <Label Text="{Binding Telefone, StringFormat='Telefone: {0}'}"
+                                                   FontSize="13"
+                                                   TextColor="#475569"/>
+
+                                        </VerticalStackLayout>
+                                    </Border>
+
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+                    </RefreshView>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

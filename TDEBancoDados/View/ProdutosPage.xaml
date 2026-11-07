@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SQLApp.View.ProdutosPage"
+             Title="Produtos"
+             BackgroundColor="#F1F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="15">
+
+            <Border BackgroundColor="#2563EB"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="5">
+
+                    <Label Text="Cadastro de Produtos"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+
+                    <Label Text="Gerencie os produtos e o estoque"
+                           FontSize="13"
+                           TextColor="#DBEAFE"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Dados do Produto"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"/>
+
+                    <Label Text="ID do Produto"
+                           TextColor="#475569"/>
+
+                    <Entry x:Name="txID"
+                           Placeholder="Digite o ID"
+                           Keyboard="Numeric"
+                           BackgroundColor="#F8FAFC"
+                           TextColor="#1E293B"/>
+
+                    <HorizontalStackLayout Spacing="10">
+
+                        <Button Text="Consultar"
+                                BackgroundColor="#2563EB"
+                                TextColor="White"
+                                CornerRadius="10"
+                                Clicked="btConsultar_Clicked"/>
+
+                        <Button Text="Limpar"
+                                BackgroundColor="#64748B"
+                                TextColor="White"
+                                CornerRadius="10"
+                                Clicked="btLimpar_Clicked"/>
+
+                    </HorizontalStackLayout>
+
+                    <Label Text="Nome do Produto"
+                           TextColor="#475569"/>
+
+                    <Entry x:Name="txNome"
+                           Placeholder="Digite o nome do produto"
+                           BackgroundColor="#F8FAFC"
+                           TextColor="#1E293B"/>
+
+                    <Label Text="Tipo do Produto"
+                           TextColor="#475569"/>
+
+                    <Entry x:Name="txTipo"
+                           Placeholder="Digite o tipo do produto"
+                           BackgroundColor="#F8FAFC"
+                           TextColor="#1E293B"/>
+
+                    <Label Text="Preço do Produto"
+                           TextColor="#475569"/>
+
+                    <Entry x:Name="txPreco"
+                           Placeholder="Digite o preço"
+                           Keyboard="Numeric"
+                           BackgroundColor="#F8FAFC"
+                           TextColor="#1E293B"/>
+
+                    <Label Text="Quantidade em Estoque"
+                           TextColor="#475569"/>
+
+                    <Entry x:Name="txEstoque"
+                           Placeholder="Digite a quantidade"
+                           Keyboard="Numeric"
+                           BackgroundColor="#F8FAFC"
+                           TextColor="#1E293B"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Ações do Produto"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"/>
+
+                    <Button Text="Incluir Produto"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btIncluir_Clicked"/>
+
+                    <Button Text="Alterar Produto"
+                            BackgroundColor="#0D9488"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btAlterar_Clicked"/>
+
+                    <Button Text="Excluir Produto"
+                            BackgroundColor="#DC2626"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btExcluir_Clicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Produtos Cadastrados"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"/>
+
+                    <Picker x:Name="pkOrdem"
+                            Title="Ordenar por"
+                            BackgroundColor="#F8FAFC"
+                            TextColor="#1E293B"
+                            TitleColor="#64748B"
+                            SelectedIndexChanged="pkOrdem_SelectedIndexChanged">
+
+                        <Picker.Items>
+                            <x:String>A - Z</x:String>
+                            <x:String>Z - A</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                    <SearchBar x:Name="sbBuscaProduto"
+                               Placeholder="Buscar produto pelo nome..."
+                               BackgroundColor="#F8FAFC"
+                               TextColor="#1E293B"
+                               PlaceholderColor="#64748B"
+                               TextChanged="sbBuscaProduto_TextChanged"/>
+
+                    <RefreshView x:Name="rvListaProdutos"
+                                 Refreshing="rvListaProdutos_Refreshing">
+
+                        <CollectionView x:Name="lvListaProdutos"
+                                        SelectionMode="Single"
+                                        SelectionChanged="lvListaProdutos_SelectionChanged"
+                                        HeightRequest="350"
+                                        EmptyView="Nenhum produto encontrado.">
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+
+                                    <Border BackgroundColor="#F8FAFC"
+                                            Stroke="#E2E8F0"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="12"
+                                            Margin="0,4">
+
+                                        <VerticalStackLayout Spacing="5">
+
+                                            <Label Text="{Binding Nome}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#1E293B"/>
+
+                                            <Label Text="{Binding Id, StringFormat='ID: {0}'}"
+                                                   FontSize="12"
+                                                   TextColor="#64748B"/>
+
+                                            <Label Text="{Binding Tipo, StringFormat='Tipo: {0}'}"
+                                                   FontSize="13"
+                                                   TextColor="#475569"/>
+
+                                            <Label Text="{Binding Preco, StringFormat='Preço: R$ {0:F2}'}"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#2563EB"/>
+
+                                            <Label Text="{Binding Estoque, StringFormat='Estoque: {0} unidades'}"
+                                                   FontSize="13"
+                                                   TextColor="#475569"/>
+
+                                        </VerticalStackLayout>
+                                    </Border>
+
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+                    </RefreshView>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

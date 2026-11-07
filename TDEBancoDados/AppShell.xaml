@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SQLApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SQLApp.View"
+    Title="TDE Banco de Dados"
+    FlyoutBehavior="Flyout">
+
+    <FlyoutItem Title="Clientes">
+        <ShellContent
+            Title="Clientes"
+            ContentTemplate="{DataTemplate local:ClientesPage}"
+            Route="ClientesPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Produtos">
+        <ShellContent
+            Title="Produtos"
+            ContentTemplate="{DataTemplate local:ProdutosPage}"
+            Route="ProdutosPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Compras">
+        <ShellContent
+            Title="Compras"
+            ContentTemplate="{DataTemplate local:ComprasPage}"
+            Route="ComprasPage" />
+    </FlyoutItem>
+
+</Shell>

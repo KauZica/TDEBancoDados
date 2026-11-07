@@ -1,0 +1,324 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SQLApp.View.ComprasPage"
+             Title="Compras"
+             BackgroundColor="#F1F5F9">
+
+    <ScrollView Orientation="Vertical"
+                VerticalScrollBarVisibility="Always">
+
+        <VerticalStackLayout Padding="15" Spacing="15">
+
+            <Border BackgroundColor="#2563EB"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="5">
+
+                    <Label Text="Cadastro de Compras"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+
+                    <Label Text="Gerencie suas compras e produtos"
+                           FontSize="13"
+                           TextColor="#DBEAFE"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Dados da Compra"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"/>
+
+                    <Label Text="ID da Compra"
+                           TextColor="#475569"/>
+
+                    <Entry x:Name="txID"
+                           Placeholder="Digite o ID"
+                           Keyboard="Numeric"
+                           BackgroundColor="#F8FAFC"
+                           TextColor="#1E293B"/>
+
+                    <HorizontalStackLayout Spacing="10">
+
+                        <Button Text="Consultar"
+                                BackgroundColor="#2563EB"
+                                TextColor="White"
+                                CornerRadius="10"
+                                Clicked="btConsultar_Clicked"/>
+
+                        <Button Text="Limpar"
+                                BackgroundColor="#64748B"
+                                TextColor="White"
+                                CornerRadius="10"
+                                Clicked="btLimpar_Clicked"/>
+
+                    </HorizontalStackLayout>
+
+                    <Label Text="Data da Compra"
+                           TextColor="#475569"/>
+
+                    <DatePicker x:Name="dtCompra"
+                                Format="dd/MM/yyyy"
+                                BackgroundColor="#F8FAFC"
+                                TextColor="#1E293B"/>
+
+                    <Label Text="Cliente"
+                           TextColor="#475569"/>
+
+                    <Picker x:Name="pkCliente"
+                            Title="Selecione o cliente"
+                            ItemDisplayBinding="{Binding Nome}"
+                            BackgroundColor="#F8FAFC"
+                            TextColor="#1E293B"
+                            TitleColor="#64748B"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Adicionar Produtos"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"/>
+
+                    <Label Text="Produto"
+                           TextColor="#475569"/>
+
+                    <Picker x:Name="pkProduto"
+                            Title="Selecione o produto"
+                            ItemDisplayBinding="{Binding Nome}"
+                            SelectedIndexChanged="pkProduto_SelectedIndexChanged"
+                            BackgroundColor="#F8FAFC"
+                            TextColor="#1E293B"
+                            TitleColor="#64748B"/>
+
+                    <Label Text="Quantidade"
+                           TextColor="#475569"/>
+
+                    <Entry x:Name="txQuantidade"
+                           Placeholder="Digite a quantidade"
+                           Keyboard="Numeric"
+                           BackgroundColor="#F8FAFC"
+                           TextColor="#1E293B"/>
+
+                    <Button Text="Adicionar Produto"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btAdicionar_Clicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Produtos da Compra"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"/>
+
+                    <Label Text="Toque em um produto para selecioná-lo."
+                           FontSize="12"
+                           TextColor="#64748B"/>
+
+                    <VerticalStackLayout x:Name="lvItens"
+                                         Spacing="5"
+                                         BindableLayout.EmptyView="Nenhum produto adicionado.">
+
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border BackgroundColor="#F8FAFC"
+                                        Stroke="#E2E8F0"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12"
+                                        Margin="0,3">
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="Item_Tapped"/>
+                                    </Border.GestureRecognizers>
+
+                                    <Grid ColumnDefinitions="*,Auto"
+                                          RowDefinitions="Auto,Auto"
+                                          ColumnSpacing="10">
+
+                                        <Label Grid.Row="0"
+                                               Grid.Column="0"
+                                               Text="{Binding Nome}"
+                                               FontAttributes="Bold"
+                                               TextColor="#1E293B"/>
+
+                                        <Label Grid.Row="1"
+                                               Grid.Column="0"
+                                               Text="{Binding Quantidade, StringFormat='Quantidade: {0}'}"
+                                               FontSize="12"
+                                               TextColor="#64748B"/>
+
+                                        <Label Grid.Row="0"
+                                               Grid.Column="1"
+                                               Grid.RowSpan="2"
+                                               VerticalOptions="Center"
+                                               Text="{Binding ValorParcial, StringFormat='R$ {0:F2}'}"
+                                               FontAttributes="Bold"
+                                               TextColor="#2563EB"/>
+
+                                    </Grid>
+
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+
+                    </VerticalStackLayout>
+
+                    <Button Text="Remover Produto Selecionado"
+                            BackgroundColor="#64748B"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btRemover_Clicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="#DBEAFE"
+                    Stroke="#BFDBFE"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="TOTAL DA COMPRA"
+                           TextColor="#1E40AF"
+                           FontSize="13"
+                           FontAttributes="Bold"/>
+
+                    <Label x:Name="lbTotal"
+                           Text="Total: R$ 0,00"
+                           FontSize="25"
+                           FontAttributes="Bold"
+                           TextColor="#1D4ED8"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Ações da Compra"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"/>
+
+                    <Button Text="Salvar Compra"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btSalvar_Clicked"/>
+
+                    <Button Text="Alterar Compra"
+                            BackgroundColor="#0D9488"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btAlterar_Clicked"/>
+
+                    <Button Text="Excluir Compra"
+                            BackgroundColor="#DC2626"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btExcluir_Clicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Compras Cadastradas"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B"/>
+
+                    <Label Text="Toque em uma compra para consultar."
+                           FontSize="12"
+                           TextColor="#64748B"/>
+
+                    <VerticalStackLayout x:Name="lvCompras"
+                                         Spacing="5"
+                                         BindableLayout.EmptyView="Nenhuma compra cadastrada.">
+
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border BackgroundColor="#F8FAFC"
+                                        Stroke="#E2E8F0"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12"
+                                        Margin="0,4">
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="Compra_Tapped"/>
+                                    </Border.GestureRecognizers>
+
+                                    <VerticalStackLayout Spacing="5">
+
+                                        <Label Text="{Binding Id, StringFormat='Compra nº {0}'}"
+                                               FontAttributes="Bold"
+                                               FontSize="15"
+                                               TextColor="#1E293B"/>
+
+                                        <Label Text="{Binding DataCompra, StringFormat='Data: {0:dd/MM/yyyy}'}"
+                                               FontSize="12"
+                                               TextColor="#64748B"/>
+
+                                        <Label Text="{Binding CodigoCliente, StringFormat='Cliente ID: {0}'}"
+                                               FontSize="12"
+                                               TextColor="#64748B"/>
+
+                                        <Label Text="{Binding ValorTotal, StringFormat='Total: R$ {0:F2}'}"
+                                               FontAttributes="Bold"
+                                               TextColor="#2563EB"/>
+
+                                    </VerticalStackLayout>
+                                </Border>
+
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
